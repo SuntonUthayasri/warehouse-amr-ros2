@@ -1,0 +1,105 @@
+<?xml version="1.0" ?>
+<sdf version="1.8">
+  <world name="warehouse_world">
+
+    <!-- Core Gazebo Harmonic Systems -->
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+
+    <!-- Lighting -->
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.9 0.9 0.9 1</diffuse>
+      <specular>0.3 0.3 0.3 1</specular>
+      <direction>-0.4 0.2 -0.9</direction>
+    </light>
+
+    <!-- Invisible Ground Collision Plane at z=0 -->
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <plane><normal>0 0 1</normal><size>40 40</size></plane>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+
+    <!-- Official OpenRobotics Depot Warehouse Environment -->
+    <include>
+      <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Depot</uri>
+      <name>depot_warehouse</name>
+      <pose>-5.0 0.0 -0.01 0 0 0</pose>
+    </include>
+
+    <!-- Station 0: RED Pallet + Tag 0 (Center of X Bay) -->
+    <model name="pallet_red">
+      <static>true</static>
+      <pose>-8.0 -3.5 0.25 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.5 0.5 0.5</size></box></geometry></collision>
+        <visual name="vis">
+          <geometry><box><size>0.5 0.5 0.5</size></box></geometry>
+          <material><ambient>0.6 0.1 0.85 1</ambient><diffuse>0.6 0.1 0.85 1</diffuse></material>
+        </visual>
+        <visual name="tag_panel">
+          <pose>-0.252 0 0.05 0 0 0</pose>
+          <geometry><box><size>0.005 0.28 0.28</size></box></geometry>
+          <material>
+            <ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse>
+            <pbr><metal><albedo_map>textures/tag_0.png</albedo_map></metal></pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Station 1: GREEN Pallet + Tag 1 (Left of X Bay) -->
+    <model name="pallet_green">
+      <static>true</static>
+      <pose>-7.8 -5.5 0.25 0 0 -0.35</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.5 0.5 0.5</size></box></geometry></collision>
+        <visual name="vis">
+          <geometry><box><size>0.5 0.5 0.5</size></box></geometry>
+          <material><ambient>0.1 0.8 0.15 1</ambient><diffuse>0.1 0.8 0.15 1</diffuse></material>
+        </visual>
+        <visual name="tag_panel">
+          <pose>-0.252 0 0.05 0 0 0</pose>
+          <geometry><box><size>0.005 0.28 0.28</size></box></geometry>
+          <material>
+            <ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse>
+            <pbr><metal><albedo_map>textures/tag_1.png</albedo_map></metal></pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Station 2: BLUE Pallet + Tag 2 (Right of X Bay) -->
+    <model name="pallet_blue">
+      <static>true</static>
+      <pose>-7.8 -1.5 0.25 0 0 0.35</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.5 0.5 0.5</size></box></geometry></collision>
+        <visual name="vis">
+          <geometry><box><size>0.5 0.5 0.5</size></box></geometry>
+          <material><ambient>0.1 0.25 0.9 1</ambient><diffuse>0.1 0.25 0.9 1</diffuse></material>
+        </visual>
+        <visual name="tag_panel">
+          <pose>-0.252 0 0.05 0 0 0</pose>
+          <geometry><box><size>0.005 0.28 0.28</size></box></geometry>
+          <material>
+            <ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse>
+            <pbr><metal><albedo_map>textures/tag_2.png</albedo_map></metal></pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+  </world>
+</sdf>
